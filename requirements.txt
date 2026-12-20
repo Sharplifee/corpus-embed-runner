@@ -1,0 +1,6 @@
+# Pin tokenizers to the v1 API (1.0 removed enable_truncation/enable_padding).
+tokenizers>=1.0.0,<2
+onnxruntime>=1.17,<2
+huggingface_hub>=0.20,<2
+numpy>=1.26,<3
+requests>=2.31,<3

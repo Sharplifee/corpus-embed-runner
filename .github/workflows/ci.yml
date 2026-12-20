@@ -1,0 +1,18 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  smoke-gte-embed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - run: python -c "from huggingface_hub import hf_hub_download as d; [d('Supabase/gte-small', f, local_dir='model') for f in ['tokenizer.json','onnx/model.onnx']]"
+      - run: python -m unittest -v test_smoke_embed.py
+        env:
+          MODEL_DIR: model
